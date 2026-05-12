@@ -1,0 +1,11 @@
+Hướng Cải Tiến và Phần Chưa Làm Được
+1. Phần Chưa Hoàn Thiện: Nhận Diện Lon Móp Méo / Bị Mở
+Trong yêu cầu dự án, hệ thống cần phát hiện được các lon bị lỗi (móp méo, mở nắp) và phân loại chúng vào danh sách "Lỗi". Tuy nhiên, với tập dữ liệu (Dataset) GroceryNewFinal.v1i.yolov8 tải về từ Roboflow, chỉ có 5 nhãn là các loại chai/lon bình thường (Trứng, Coca 150ml, Coca 330ml, Sprite...).
+Hệ quả: Mô hình AI được đào tạo dựa trên dữ liệu này sẽ không hề biết "lon móp méo" hay "lon bị mở nắp" trông như thế nào. Trí tuệ nhân tạo chỉ học những gì được con người dạy (gắn nhãn).
+Giải pháp trong code hiện tại: Hệ thống đã được thiết kế sẵn hàm `check_is_defective()`. Trong file main.py, có một luồng sẽ kiểm tra lon lỗi. Tạm thời luồng này đang trả về False (không lỗi). Khi có AI nhận diện lỗi, chỉ cần cắm vào hàm này là hệ thống hoạt động.
+2. Hướng Cải Tiến Trong Tương Lai
+Để hoàn thiện hệ thống, chúng ta cần thực hiện các bước nâng cấp sau:
+- Thu thập dữ liệu lỗi: Cần thu thập thêm ít nhất 200-500 hình ảnh của các lon nước bị móp méo, thủng, hoặc bật nắp trên băng chuyền.
+- Gắn nhãn bổ sung: Sử dụng công cụ như Roboflow, CVAT để khoanh vùng và gắn nhãn "defective" (hoặc "mop_meo", "mo_nap") cho các hình ảnh này.
+- Huấn luyện lại (Retrain): Chạy lại file `train.py` với bộ dữ liệu mới đã có nhãn lỗi. Lúc đó mô hình sẽ nhận diện được lỗi.
+- Cải thiện Tracking: Tùy chỉnh góc độ đặt camera (nên đặt từ trên chỉa thẳng xuống băng chuyền hoặc góc nghiêng 45 độ) để hệ thống đếm vạch (Counting line) chính xác nhất, không bị che khuất.

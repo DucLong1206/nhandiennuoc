@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 5
+names: ['ASDA Organic Eggs 6', 'Cocacola Original 150ml', 'Cocacola Zero Sugar 150ml', 'Cocacola Zero Sugar 330ml', 'Sprite Lemon-Lime 150ml']
+
+roboflow:
+  workspace: long-duc-ny9ei
+  project: grocerynewfinal-oy6sz
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/long-duc-ny9ei/grocerynewfinal-oy6sz/dataset/1

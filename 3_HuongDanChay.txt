@@ -1,0 +1,17 @@
+Hướng Dẫn Chạy Dự Án
+Bước 1: Cài đặt thư viện
+Để chạy được dự án, bạn cần cài đặt môi trường Python (phiên bản 3.8 đến 3.11). Sau đó mở Terminal / Command Prompt và chạy lệnh sau:
+pip install ultralytics opencv-python
+Bước 2: Huấn Luyện Mô Hình (Training)
+Vì bạn đã có sẵn tập dữ liệu trong thư mục data/, hãy chạy lệnh sau để dạy cho AI nhận biết các loại lon:
+python train.py
+Lưu ý: Quá trình này có thể mất từ vài phút đến vài giờ tùy cấu hình máy. Sau khi chạy xong, mô hình tốt nhất sẽ được lưu tại thư mục: runs/detect/lon_nuoc_model/weights/best.pt
+Bước 3: Chạy Nhận Diện và Đếm Lon (Inference)
+Hệ thống hỗ trợ 3 cách chạy khác nhau:
+A. Chạy bằng Webcam (Nhập 0):
+python main.py --source 0
+B. Chạy bằng Video (Đường dẫn tới file video):
+python main.py --source video_bang_chuyen.mp4
+C. Chạy bằng Ảnh tĩnh:
+python main.py --source anh_test.jpg
+Lưu ý: Nếu bạn chưa có file weights (chưa train xong), script main.py sẽ tự động tải mô hình yolov8n.pt cơ bản (sẽ không nhận diện đúng các loại nước của bạn mà chỉ nhận diện chai lọ chung chung). Để tắt màn hình nhận diện, bấm phím "q".

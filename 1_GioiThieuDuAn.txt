@@ -1,0 +1,14 @@
+Giới Thiệu Dự Án: Nhận Diện và Đếm Lon Trên Băng Chuyền
+1. Mục Tiêu Dự Án
+Dự án này được xây dựng nhằm mục đích tự động hóa quá trình đếm và phân loại các lon nước (hoặc chai/lọ) chạy trên băng chuyền sản xuất. Hệ thống sử dụng Trí Tuệ Nhân Tạo (AI) để phân tích hình ảnh và đưa ra kết quả theo thời gian thực.
+2. Công Nghệ Sử Dụng
+- Ngôn ngữ lập trình: Python
+- Thư viện xử lý ảnh: OpenCV (cv2)
+- Mô hình AI: YOLOv8 (phiên bản nano) từ thư viện Ultralytics. Đây là một trong những mô hình phát hiện đối tượng (Object Detection) nhanh và chính xác nhất hiện nay, phù hợp chạy trên cả máy tính không có Card Đồ Họa (GPU) rời.
+- Tracker: Tích hợp công nghệ Tracking để theo dõi từng lon nước đi qua, gán ID duy nhất nhằm chống đếm trùng (double-counting).
+3. Đầu Vào và Đầu Ra
+Đầu vào: Hỗ trợ 3 nguồn bao gồm:
+  + Ảnh tĩnh (Image)
+  + Video quay sẵn (MP4, AVI...)
+  + Webcam trực tiếp
+Đầu ra: Hiển thị khung hình có vẽ khung chữ nhật (bounding box) quanh các lon, tên loại lon, số thứ tự (ID). Đồng thời trên màn hình có bộ đếm tổng thể, đếm số lượng cho từng loại, và số lượng lon bị lỗi.

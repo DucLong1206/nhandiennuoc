@@ -1,0 +1,14 @@
+path: g:/my_code/nhandiennuoc/data/Canso.v1i.yolov8
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 4
+names: ['Deformation', 'Deformation-Open-Can', 'Open-can', 'Perfect']
+
+roboflow:
+  workspace: long-duc-ny9ei
+  project: canso-ynrug
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/long-duc-ny9ei/canso-ynrug/dataset/1
